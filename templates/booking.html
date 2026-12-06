@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserve Your Stay | GrandStay</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="/">GRANDSTAY<span>.</span></a>
+    <nav>
+        <a href="/">HOME</a>
+        <a href="/#rooms">OUR ROOMS</a>
+        <a href="/my-bookings">MY BOOKINGS</a>
+        <a href="/admin">ADMIN</a>
+    </nav>
+</header>
+
+<section class="booking-section">
+    <p class="eyebrow">GRANDSTAY RESERVATIONS</p>
+    <h2>Reserve Your Stay</h2>
+    <p>Complete the details below to book your room.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p style="color:#f0c987; margin:15px;">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" style="max-width:550px; margin:35px auto; text-align:left;">
+
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <label>Room Type</label>
+        <select name="room_type" required>
+            <option value="">Select a room</option>
+            {% for name, details in rooms.items() %}
+                <option value="{{ name }}">
+                    {{ name }} — PKR {{ "{:,}".format(details.price) }} per night
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Check-in Date</label>
+        <input type="date" name="checkin" required>
+
+        <label>Check-out Date</label>
+        <input type="date" name="checkout" required>
+
+        <button type="submit" class="gold-button" style="width:100%; border:0; cursor:pointer;">
+            CONFIRM BOOKING
+        </button>
+    </form>
+</section>
+
+<footer>
+    <a class="logo" href="/">GRANDSTAY<span>.</span></a>
+    <p>Luxury hospitality. Thoughtfully delivered.</p>
+</footer>
+
+</body>
+</html>

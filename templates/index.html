@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrandStay | Luxury Hotel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="/">GRANDSTAY<span>.</span></a>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#rooms">Our Rooms</a>
+        <a href="#about">About</a>
+        <a href="#booking">Reservations</a>
+    </nav>
+    <a class="nav-button" href="#booking">BOOK YOUR STAY</a>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="eyebrow">WELCOME TO GRANDSTAY</p>
+        <h1>Where Luxury<br>Meets Comfort.</h1>
+        <p>Experience exceptional hospitality, elegant rooms and unforgettable stays.</p>
+        <a class="gold-button" href="#rooms">EXPLORE OUR ROOMS</a>
+    </div>
+    <div class="hero-note">A STAY BEYOND EXPECTATIONS</div>
+</section>
+
+<section class="intro" id="about">
+    <p class="eyebrow">THE GRANDSTAY EXPERIENCE</p>
+    <h2>More than a stay.<br>A feeling of belonging.</h2>
+    <p>Discover thoughtful hospitality, beautifully designed spaces and comfort in every detail.</p>
+</section>
+
+<section class="rooms-section" id="rooms">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">ACCOMMODATION</p>
+            <h2>Rooms & Suites</h2>
+        </div>
+        <p>Find the perfect space for your next stay.</p>
+    </div>
+
+    <div class="room-grid">
+        <article class="room-card">
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900" alt="Elegant single hotel room">
+            <div class="room-info">
+                <p class="eyebrow">COMFORT COLLECTION</p>
+                <h3>Single Room</h3>
+                <p>A peaceful, comfortable room for solo travellers.</p>
+                <div class="room-bottom">
+                    <strong>PKR 5,000 <small>/ night</small></strong>
+                    <a href="#booking">BOOK NOW →</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="room-card">
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900&sat=-30" alt="Double hotel room">
+            <div class="room-info">
+                <p class="eyebrow">CLASSIC COLLECTION</p>
+                <h3>Double Room</h3>
+                <p>Spacious accommodation for two guests.</p>
+                <div class="room-bottom">
+                    <strong>PKR 8,000 <small>/ night</small></strong>
+                    <a href="#booking">BOOK NOW →</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="room-card">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900" alt="Luxury hotel suite">
+            <div class="room-info">
+                <p class="eyebrow">PREMIUM COLLECTION</p>
+                <h3>Luxury Suite</h3>
+                <p>Elevated comfort with a refined, elegant atmosphere.</p>
+                <div class="room-bottom">
+                    <strong>PKR 12,000 <small>/ night</small></strong>
+                    <a href="#booking">BOOK NOW →</a>
+                </div>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="booking-section" id="booking">
+    <p class="eyebrow">PLAN YOUR VISIT</p>
+    <h2>Your next stay starts here.</h2>
+    <p>Our reservation desk is ready to welcome you.</p>
+    <a class="gold-button" href="/booking">CHECK AVAILABILITY</a>
+</section>
+
+<footer>
+    <a class="logo" href="/">GRANDSTAY<span>.</span></a>
+    <p>Luxury hospitality. Thoughtfully delivered.</p>
+    <small>© 2026 GrandStay Hotel. Student Project Demonstration.</small>
+</footer>
+
+</body>
+</html>

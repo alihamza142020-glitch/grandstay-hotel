@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed | GrandStay</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="/">GRANDSTAY<span>.</span></a>
+    <nav>
+        <a href="/">HOME</a>
+        <a href="/my-bookings">MY BOOKINGS</a>
+    </nav>
+</header>
+
+<section class="booking-section">
+    <p class="eyebrow">RESERVATION SUCCESSFUL</p>
+    <h2>Your Stay Is Confirmed.</h2>
+    <p>Thank you for choosing GrandStay. We look forward to welcoming you.</p>
+
+    <div style="max-width:500px; margin:35px auto; padding:30px; background:#f7f5f0; color:#101d2b; text-align:left;">
+        <h3 style="font-family:Georgia; font-size:25px; margin-bottom:20px;">Booking Details</h3>
+
+        <p><strong>Booking ID:</strong> GS-{{ booking.id }}</p>
+        <p><strong>Guest:</strong> {{ booking.name }}</p>
+        <p><strong>Email:</strong> {{ booking.email }}</p>
+        <p><strong>Room:</strong> {{ booking.room_type }}</p>
+        <p><strong>Check-in:</strong> {{ booking.checkin }}</p>
+        <p><strong>Check-out:</strong> {{ booking.checkout }}</p>
+        <p><strong>Nights:</strong> {{ booking.nights }}</p>
+
+        <hr style="margin:20px 0;">
+        <h3>Total: PKR {{ "{:,}".format(booking.total) }}</h3>
+    </div>
+
+    <a class="gold-button" href="/my-bookings">VIEW MY BOOKINGS</a>
+    <a class="gold-button" href="/" style="margin-left:10px;">BACK TO HOME</a>
+</section>
+
+<footer>
+    <a class="logo" href="/">GRANDSTAY<span>.</span></a>
+    <p>Luxury hospitality. Thoughtfully delivered.</p>
+</footer>
+
+</body>
+</html>

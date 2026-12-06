@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | GrandStay</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="/">GRANDSTAY<span>.</span></a>
+    <nav>
+        <a href="/">HOME</a>
+        <a href="/booking">BOOK A ROOM</a>
+        <a href="/admin">ADMIN</a>
+    </nav>
+</header>
+
+<section class="booking-section">
+    <p class="eyebrow">YOUR RESERVATIONS</p>
+    <h2>My Bookings</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p style="color:#f0c987; margin:15px;">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if bookings %}
+        {% for b in bookings %}
+        <div style="background:#f7f5f0; color:#101d2b; max-width:650px; margin:20px auto; padding:25px; text-align:left;">
+            <h3>Booking GS-{{ b.id }}</h3>
+            <p>Guest: {{ b.name }}</p>
+            <p>Room: {{ b.room_type }}</p>
+            <p>Check-in: {{ b.checkin }}</p>
+            <p>Check-out: {{ b.checkout }}</p>
+            <p>Nights: {{ b.nights }}</p>
+            <h3>PKR {{ "{:,}".format(b.total) }}</h3>
+
+            <form method="POST" action="{{ url_for('cancel_booking', booking_id=b.id) }}">
+                <button type="submit" style="margin-top:15px; padding:12px 20px; background:#9c3e36; color:white; border:0; cursor:pointer;">
+                    CANCEL BOOKING
+                </button>
+            </form>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p style="margin:35px;">You don't have any bookings yet.</p>
+        <a class="gold-button" href="/booking">BOOK A ROOM</a>
+    {% endif %}
+</section>
+
+<footer>
+    <a class="logo" href="/">GRANDSTAY<span>.</span></a>
+    <p>Luxury hospitality. Thoughtfully delivered.</p>
+</footer>
+
+</body>
+</html>

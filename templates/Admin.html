@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | GrandStay</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="/">GRANDSTAY<span>.</span></a>
+    <nav>
+        <a href="/">HOME</a>
+        <a href="/booking">BOOK A ROOM</a>
+        <a href="/my-bookings">MY BOOKINGS</a>
+    </nav>
+</header>
+
+<section class="booking-section">
+    <p class="eyebrow">HOTEL MANAGEMENT</p>
+    <h2>Admin Dashboard</h2>
+    <p>GrandStay reservation overview</p>
+
+    <div style="max-width:850px; margin:35px auto; display:flex; gap:20px; justify-content:center; flex-wrap:wrap;">
+        <div style="background:#f7f5f0; color:#101d2b; padding:30px; flex:1; min-width:200px;">
+            <p>Total Bookings</p>
+            <h2>{{ bookings|length }}</h2>
+        </div>
+
+        <div style="background:#f7f5f0; color:#101d2b; padding:30px; flex:1; min-width:200px;">
+            <p>Total Revenue</p>
+            <h2>PKR {{ "{:,}".format(revenue) }}</h2>
+        </div>
+    </div>
+
+    <h2 style="font-size:35px; margin-top:45px;">Room Inventory</h2>
+
+    {% for name, details in rooms.items() %}
+        <div style="background:#f7f5f0; color:#101d2b; max-width:650px; margin:15px auto; padding:20px;">
+            <h3>{{ name }} Room</h3>
+            <p>Total Rooms: {{ details.number }}</p>
+            <p>Price per Night: PKR {{ "{:,}".format(details.price) }}</p>
+        </div>
+    {% endfor %}
+
+    <h2 style="font-size:35px; margin-top:45px;">All Reservations</h2>
+
+    {% if bookings %}
+        {% for b in bookings %}
+        <div style="background:#f7f5f0; color:#101d2b; max-width:650px; margin:15px auto; padding:22px; text-align:left;">
+            <h3>Booking GS-{{ b.id }}</h3>
+            <p>Guest: {{ b.name }}</p>
+            <p>Email: {{ b.email }}</p>
+            <p>Room: {{ b.room_type }}</p>
+            <p>Dates: {{ b.checkin }} to {{ b.checkout }}</p>
+            <p>Nights: {{ b.nights }}</p>
+            <strong>PKR {{ "{:,}".format(b.total) }}</strong>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p style="margin:30px;">No reservations have been made yet.</p>
+    {% endif %}
+</section>
+
+<footer>
+    <a class="logo" href="/">GRANDSTAY<span>.</span></a>
+    <p>Luxury hospitality. Thoughtfully delivered.</p>
+</footer>
+
+</body>
+</html>
